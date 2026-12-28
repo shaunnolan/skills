@@ -14,10 +14,7 @@ Gather what is available before writing findings:
 1. **Diff scope:** Target the PR diff (e.g., `git diff <base>...HEAD` or the supplied patch). Exclude lockfiles, generated code, build artifacts, and already-applied DB migrations from size counts and smell checks.
 2. **Project guardrails:** Read `AGENTS.md` (and relevant `docs/principles.md` / `docs/architecture.md` entries, if present) so recommendations align with intentional repo trade-offs rather than fighting them.
 3. **Smell rubric:** Load `references/smell-cheatsheet.md` (if present) for project-calibrated detection triggers, false-positive exclusions, and human-readable Refactoring.Guru reference links.
-4. **Precomputed metrics (preferred):** Consume any supplied deterministic report for:
-   - Diff coverage (new/modified lines covered vs. uncovered).
-   - Method complexity scores (McCabe / cyclomatic complexity and, if available, cognitive complexity or max nesting depth).
-   - Static analyzer or linter warnings on changed files.
+4. **Precomputed metrics (auto-run when available):** Run `pwsh -File scripts/collect-pr-metrics.ps1 -BaseBranch <base>` (add `-CommittedOnly` when reviewing committed PR history only) and copy its metrics into the triage and coverage sections. If the script cannot run or reports `Not provided` for coverage or complexity, leave `Not provided` in the table rather than estimating numbers manually.
 
 **Metrics rule:** Do **not** estimate exact McCabe scores or overall coverage percentages by counting branches manually in prose. If no precomputed report is supplied, write `Not provided` in the triage table and describe risky nesting/branching qualitatively instead.
 
